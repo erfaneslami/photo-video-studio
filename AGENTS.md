@@ -30,21 +30,21 @@ From `web/`:
 Run lint and build before saying a task is done.
 
 ## Structure
-Paths relative to `web/` (target layout from decisions):
-- src/app/[locale]/ : pages and layouts (server components)
-- src/components/sections/ : Hero, About, Services, Contact
-- src/components/motion/ : client components for animation
-- src/components/ui/ : small shared pieces
-- src/content/ : en and fa content files (all text and lists live here)
-- src/lib/ : helpers (animation setup, i18n)
-- src/styles/ : global styles and design tokens
+Paths relative to `web/` (no `src/` directory; Next.js app root is `web/`):
+- app/[locale]/ : pages and layouts (server components)
+- components/sections/ : Hero, About, Services, Contact
+- components/motion/ : client components for animation
+- components/ui/ : small shared pieces
+- content/ : en and fa content files (all text and lists live here)
+- lib/ : helpers (animation setup, i18n)
+- styles/ : global styles and design tokens
 - public/media/ : placeholder images and videos
 
 ## Rules: components
 - Pages and layouts are server components. (Less JavaScript on phones.)
 - Add "use client" only to small components that need the browser.
   Never put it on a whole page.
-- All text comes from src/content files. No hard-coded text in components.
+- All text comes from content files. No hard-coded text in components.
 - Keep the same keys in en and fa.
 
 ## Rules: animation (GSAP)

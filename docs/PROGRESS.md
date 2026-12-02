@@ -6,7 +6,7 @@ Check each box when that step is done.
 ---
 
 - [ ] **Project foundation**
-  Move the app into the target `src/` layout and lock the approved stack.
+  Create the target folder layout under `web/` (no `src/`) and lock the approved stack.
   Confirm Bun scripts, lint, and build work from `web/`.
 
 - [ ] **Design system**

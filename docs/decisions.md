@@ -153,9 +153,9 @@ Revisit if: Never.
 ## D15: Folder structure
 Status: proposed
 Date: 2026-11-30
-Decision:
+Decision: Next.js app root is `web/` with **no `src/` directory**. Target layout:
 ```
-src/
+web/
   app/[locale]/          pages and layouts (server components)
   components/
     sections/            Hero, About, Services, Contact
@@ -164,15 +164,12 @@ src/
   content/               en and fa content files
   lib/                   helpers (animation setup, i18n)
   styles/                global styles, design tokens
-public/
-  media/                 placeholder images and videos
-docs/
-  SPEC.md
-  decisions.md
-  ARCHITECTURE.md
+  public/
+    media/               placeholder images and videos
+docs/                    repo root (SPEC, decisions, ARCHITECTURE, PROGRESS, tasks)
 ```
-Why: Clear places for each kind of code, so every AI session puts files in the right place.
-Rejected options: Everything in one components folder.
+Why: Clear places for each kind of code, so every AI session puts files in the right place. App package is `web/`; a nested `src/` folder is unnecessary.
+Rejected options: Everything in one components folder. `web/src/...` layout.
 Risks / what to check: Keep it consistent. Update this decision if the structure changes.
 Revisit if: The project grows and needs feature folders.
 

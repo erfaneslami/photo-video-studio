@@ -16,12 +16,12 @@ Rule (D14): never put `"use client"` on a page or locale layout. Compose server 
 
 ## Where animation lives
 
-| Concern | Location |
+| Concern | Location (under `web/`) |
 |---------|----------|
-| Splash, splash→hero, horizontal travel, parallax | `src/components/motion/` (client) |
-| GSAP + ScrollTrigger setup / cleanup helpers | `src/lib/` (imported only by motion clients) |
-| Lenis + ScrollTrigger wiring | `src/components/motion/` (client) |
-| Section markup (structure, copy slots) | `src/components/sections/` (server when possible) |
+| Splash, splash→hero, horizontal travel, parallax | `components/motion/` (client) |
+| GSAP + ScrollTrigger setup / cleanup helpers | `lib/` (imported only by motion clients) |
+| Lenis + ScrollTrigger wiring | `components/motion/` (client) |
+| Section markup (structure, copy slots) | `components/sections/` (server when possible) |
 
 Stack: GSAP + ScrollTrigger + Lenis. No Three.js in v1. Animate transform/opacity. Disable Lenis / heavy motion when `prefers-reduced-motion` is set.
 
@@ -43,9 +43,9 @@ Language switcher placement and persistence are not locked yet; switching must p
 
 | Kind | Where |
 |------|--------|
-| Copy, packages, project lists, social links | `src/content/en`, `src/content/fa` (same keys) |
+| Copy, packages, project lists, social links | `content/en`, `content/fa` (same keys; under `web/`) |
 | UI chrome strings (if split from content data) | i18n message files used by the locale layout |
-| Placeholder images / posters | `public/media/` |
+| Placeholder images / posters | `public/media/` (under `web/`) |
 | Components | Receive content as props/data — no hard-coded marketing copy |
 
 v1 is static files only. Replace placeholders later without rewriting section components.
@@ -54,16 +54,19 @@ v1 is static files only. Replace placeholders later without rewriting section co
 
 ## Folder map (reference)
 
+Next.js app lives in `web/` with no `src/` directory. Repo docs live at repo root `docs/`.
+
 ```
-src/app/[locale]/     # server pages & layouts
-src/components/sections/
-src/components/motion/   # client animation only
-src/components/ui/       # shadcn primitives (thin use)
-src/content/{en,fa}/
-src/lib/
-src/styles/
-public/media/
-docs/
+web/
+  app/[locale]/          # server pages & layouts
+  components/sections/
+  components/motion/     # client animation only
+  components/ui/         # shadcn primitives (thin use)
+  content/{en,fa}/
+  lib/
+  styles/
+  public/media/
+docs/                    # repo root (not under web/)
 ```
 
 ---
