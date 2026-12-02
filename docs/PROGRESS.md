@@ -1,0 +1,54 @@
+# Progress
+
+Overall build steps for Arash Ghanbary Studio v1.
+Check each box when that step is done.
+
+---
+
+- [ ] **Project foundation**
+  Move the app into the target `src/` layout and lock the approved stack.
+  Confirm Bun scripts, lint, and build work from `web/`.
+
+- [ ] **Design system**
+  Define dark B&W tokens, spacing, and type scale in one place.
+  Load English and Persian fonts with Next.js font tools.
+
+- [ ] **Locale routing and RTL**
+  Add `/en` and `/fa` routes with `lang` / `dir` on the document.
+  Wire i18n, logical CSS, and a language switcher that keeps the section hash.
+
+- [ ] **Content files**
+  Put all copy, packages, and social links in `content/en` and `content/fa`.
+  Keep identical keys; use clearly marked placeholders where real text is open.
+
+- [ ] **Core sections**
+  Build Splash, Hero, About, Services & packages, and Contact as server sections.
+  Brand-first, one job per section, no hard-coded marketing text.
+
+- [ ] **Motion foundation**
+  Set up GSAP, ScrollTrigger, and Lenis in small client wrappers only.
+  Register plugins once, wire cleanup, and respect reduced motion.
+
+- [ ] **Splash and hero transition**
+  Ship the splash entrance and the animated handoff into the hero.
+  Keep it premium on mid-range phones without layout thrashing.
+
+- [ ] **Horizontal travel and parallax**
+  Add scroll-driven travel between core sections with parallax layers.
+  Mirror direction from one shared `ltr` / `rtl` value.
+
+- [ ] **Media placeholders**
+  Add hero portrait, posters, and short muted loops under `public/media/`.
+  Priority-load only the hero image; lazy-load everything else.
+
+- [ ] **Polish and accessibility**
+  Verify contrast, keyboard use, alt text, and reduced-motion fallbacks.
+  Test every animation and layout in both English and Persian.
+
+- [ ] **Performance pass**
+  Confirm smooth scroll and motion on mid-range phones and desktop.
+  Trim media weight and JS so the cinematic feel stays usable.
+
+- [ ] **Deploy**
+  Choose hosting and ship the public sample.
+  Replace placeholders with real media and copy when available.
