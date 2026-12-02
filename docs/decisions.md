@@ -88,13 +88,14 @@ Risks / what to check: Test every animation in both languages. Check parallax, p
 Revisit if: A design needs a different layout for Persian (not only a mirror).
 
 ## D8: Fonts
-Status: proposed (exact faces still open)
+Status: accepted
 Date: 2026-11-30
-Decision: Load fonts with the Next.js font tools. One English serif and one Persian font. Limit weights. Exact typeface names: AI may propose later; not locked yet.
-Why: Avoids layout jumping and extra requests. Fonts are a big part of the luxury look. Exact faces left open on purpose.
-Rejected options: Loading fonts from a link in the page head.
-Risks / what to check: Persian font license and glyph quality. Check that the font file size is small.
-Revisit if: Font loading hurts LCP, or you lock specific EN/FA faces.
+Updated: 2026-12-02
+Decision: Load fonts with the Next.js font tools. English: **Cormorant Garamond** (serif). Persian: **Vazirmatn**. Limit weights for both.
+Why: Avoids layout jumping and extra requests. Cormorant Garamond fits soft editorial / wedding-studio presence on a dark B&W site. Vazirmatn gives clear modern Persian glyphs and solid mobile readability.
+Rejected options: Loading fonts from a link in the page head. Other EN candidates: Bodoni Moda, Instrument Serif, EB Garamond, Cinzel. Other FA candidates: Amiri, Markazi Text, Noto Naskh Arabic, Estedad.
+Risks / what to check: Limit weights (e.g. Cormorant 400/500/600; Vazirmatn 400/500/600) so LCP stays healthy. Confirm both load cleanly via `next/font`.
+Revisit if: Font loading hurts LCP, or display vs body roles need a second face.
 
 ## D9: Images
 Status: proposed
@@ -179,7 +180,6 @@ Revisit if: The project grows and needs feature folders.
 
 | Item | Decide before |
 |---|---|
-| Exact fonts (D8) | Design tokens |
 | Video hosting (D10) | Real media arrives |
 | Hosting (D12) | Deploy |
 | Performance numbers (LCP, CLS, INP, file sizes) | Before building the hero (left open for now) |
@@ -191,3 +191,4 @@ Revisit if: The project grows and needs feature folders.
 | D1 versions | Next.js `16.4.6`, Bun `1.4.4` |
 | D4 | Lenis + ScrollTrigger |
 | D5 | shadcn/ui + Tailwind CSS |
+| D8 fonts | EN: Cormorant Garamond · FA: Vazirmatn |

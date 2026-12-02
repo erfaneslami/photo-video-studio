@@ -1,0 +1,16 @@
+import { Cormorant_Garamond, Vazirmatn } from "next/font/google";
+
+export const fontEn = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+  variable: "--font-en",
+});
+
+export const fontFa = Vazirmatn({
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+  variable: "--font-fa",
+  preload: false, // EN is default until locale routing
+});

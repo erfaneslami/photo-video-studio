@@ -28,7 +28,7 @@ Primary CTA: outbound links to social profiles / Instagram DM (and Threads). No 
 | Primary feel | Luxury-minimal |
 | Secondary feel | Cinematic |
 | Palette | Dark-first; mostly black and white |
-| Typography | Elegant; prefer serif for English professional studio presence. Persian typeface TBD |
+| Typography | Elegant; English: Cormorant Garamond. Persian: Vazirmatn |
 | Logo / existing brand kit | Open question — invent a coherent B&W system if none provided |
 
 ---

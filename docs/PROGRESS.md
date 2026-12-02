@@ -5,7 +5,7 @@ Check each box when that step is done.
 
 ---
 
-- [ ] **Project foundation**
+- [x] **Project foundation**
   Create the target folder layout under `web/` (no `src/`) and lock the approved stack.
   Confirm Bun scripts, lint, and build work from `web/`.
 

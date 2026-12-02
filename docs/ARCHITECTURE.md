@@ -76,7 +76,7 @@ docs/                    # repo root (not under web/)
 1. Exact i18n package (next-intl proposed, not accepted) and whether marketing copy lives only in `content/` or also in message JSON.
 2. Language switcher UX and persistence (cookie / localStorage / URL-only).
 3. Splash skip / enter control and full reduced-motion fallback behavior.
-4. Exact EN/FA fonts (D8); Persian face TBD.
+4. Fonts (D8): English Cormorant Garamond; Persian Vazirmatn — accepted.
 5. Whether sections need a thin client wrapper for ScrollTrigger refs, or motion parents own all animated nodes.
 6. Hash + Lenis + ScrollTrigger: confirm anchors work with smooth scroll on mid-range phones.
 7. Performance budgets and mobile stills-vs-loop (deferred).
