@@ -1,23 +1,35 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "../styles/tokens.css";
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
   --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-tertiary: var(--tertiary);
+  --color-on-accent: var(--on-accent);
+  --color-on-tertiary: var(--on-tertiary);
+
+  --spacing: var(--space-unit);
+  --spacing-gutter: var(--space-gutter);
+  --spacing-section: var(--space-section);
+  --spacing-block: var(--space-block);
+
+  --text-display: var(--type-display);
+  --text-display--line-height: var(--type-display-leading);
+  --text-heading: var(--type-heading);
+  --text-heading--line-height: var(--type-heading-leading);
+  --text-body: var(--type-body);
+  --text-body--line-height: var(--type-body-leading);
+  --text-meta: var(--type-meta);
+  --text-meta--line-height: var(--type-meta-leading);
+
   --font-sans: var(--font-en);
+  --font-fa: var(--font-fa);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
     "Courier New", monospace;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {

@@ -1,0 +1,32 @@
+/* Champagne Film + Classic Burgundy — single token source */
+
+:root {
+  /* Color */
+  --background: #070706;
+  --surface: #12110f;
+  --border: #2e2b26;
+  --muted: #9a948a;
+  --foreground: #f5f2ec;
+  --accent: #c4b49a;
+  --tertiary: #5c2430;
+  --on-accent: #f5f2ec;
+  --on-tertiary: #f5f2ec;
+
+  /* Spacing unit (Tailwind numeric scale: 1→4px … 24→96px) */
+  --space-unit: 0.25rem;
+
+  /* Named editorial spacing */
+  --space-gutter: 1.5rem; /* 24px */
+  --space-section: 4rem; /* 64px */
+  --space-block: 6rem; /* 96px */
+
+  /* Type scale — size + line-height */
+  --type-display: clamp(2.75rem, 5vw + 1.5rem, 4.5rem);
+  --type-display-leading: 1.05;
+  --type-heading: clamp(1.75rem, 2vw + 1rem, 2.5rem);
+  --type-heading-leading: 1.15;
+  --type-body: 1rem;
+  --type-body-leading: 1.6;
+  --type-meta: 0.875rem;
+  --type-meta-leading: 1.4;
+}

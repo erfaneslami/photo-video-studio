@@ -9,7 +9,7 @@ Check each box when that step is done.
   Create the target folder layout under `web/` (no `src/`) and lock the approved stack.
   Confirm Bun scripts, lint, and build work from `web/`.
 
-- [ ] **Design system**
+- [x] **Design system**
   Define dark B&W tokens, spacing, and type scale in one place.
   Load English and Persian fonts with Next.js font tools.
 
