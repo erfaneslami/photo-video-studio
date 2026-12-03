@@ -30,12 +30,12 @@ Stack: GSAP + ScrollTrigger + Lenis. No Three.js in v1. Animate transform/opacit
 ## Language and RTL
 
 - **URLs:** `/en` (default), `/fa`. Root redirects to `/en`. Section anchors keep the locale (`/fa#services`).
-- **i18n:** App Router library (e.g. next-intl) under `app/[locale]/`. Same message keys for both languages.
+- **i18n:** Custom App Router locale shell (no next-intl). `app/[locale]/` + small `lib/` helpers. Copy lives in `content/{en,fa}` with the same keys (D6 / D11).
 - **Document:** `[locale]/layout.tsx` sets `lang` and `dir` (`ltr` / `rtl`).
-- **CSS:** Logical properties (`margin-inline-`*, `inset-inline-*`) — not hard-coded left/right.
+- **CSS:** Logical properties (`margin-inline-*`, `inset-inline-*`) — not hard-coded left/right.
 - **Motion:** One shared direction value (`ltr` | `rtl`) that all horizontal/parallax animations read so Persian mirrors travel direction.
 
-Language switcher placement and persistence are not locked yet; switching must preserve the current section hash.
+Language switcher: URL-only for v1; must preserve the current section hash. Placement UX can be refined later. No cookie / localStorage locale persistence unless revisited.
 
 ---
 
@@ -43,8 +43,8 @@ Language switcher placement and persistence are not locked yet; switching must p
 
 | Kind | Where |
 |------|--------|
-| Copy, packages, project lists, social links | `content/en`, `content/fa` (same keys; under `web/`) |
-| UI chrome strings (if split from content data) | i18n message files used by the locale layout |
+| Copy, packages, project lists, social links, UI chrome | `content/en`, `content/fa` (same keys; under `web/`) |
+| Locale ↔ direction helpers | `lib/` (no message catalogs) |
 | Placeholder images / posters | `public/media/` (under `web/`) |
 | Components | Receive content as props/data — no hard-coded marketing copy |
 
@@ -73,8 +73,8 @@ docs/                    # repo root (not under web/)
 
 ## Unsure / still open
 
-1. Exact i18n package (next-intl proposed, not accepted) and whether marketing copy lives only in `content/` or also in message JSON.
-2. Language switcher UX and persistence (cookie / localStorage / URL-only).
+1. Language switcher placement / visual treatment (behavior locked: URL-only, preserve hash).
+2. ~~i18n package~~ — accepted custom shell (D6); copy only in `content/`.
 3. Splash skip / enter control and full reduced-motion fallback behavior.
 4. Fonts (D8): English Cormorant Garamond; Persian Vazirmatn — accepted.
 5. Whether sections need a thin client wrapper for ScrollTrigger refs, or motion parents own all animated nodes.

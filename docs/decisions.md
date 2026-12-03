@@ -70,13 +70,14 @@ Risks / what to check: Keep shadcn usage thin (luxury-minimal, not card-dashboar
 Revisit if: Never mid-project. Switching later is expensive.
 
 ## D6: Translations (i18n)
-Status: proposed
+Status: accepted
 Date: 2026-11-30
-Decision: Use an i18n library for the App Router (for example next-intl), with one message file per language and identical keys.
-Why: Handles language routes, translations, and the `lang` attribute in one place.
-Rejected options: Hand-made translation switch inside components.
-Risks / what to check: Library version must support your Next.js version. Check its docs.
-Revisit if: The library lags behind a Next.js major release.
+Updated: 2026-12-03
+Decision: Custom App Router locale shell — no i18n package. Routes under `app/[locale]/` (`en` | `fa`), root → `/en`, document `lang`/`dir` from locale. All copy lives in `content/{en,fa}` with identical keys; components receive data as props. Small helpers in `web/lib/` for locale ↔ direction only.
+Why: Two static locales and D11 content files do not need a message library. Avoids a second content home (`messages/*.json` vs `content/`) and keeps zero extra dependency under D13.
+Rejected options: next-intl (or similar) for routing + message catalogs; language only in browser storage (see D2).
+Risks / what to check: Own redirect, invalid-locale handling, and hash-preserving language switch. Keep helpers thin so sessions do not reinvent them. Confirm Next version docs for middleware/proxy redirect patterns.
+Revisit if: Locale count grows, ICU plurals/dates become important, or a CMS needs a standard i18n layer.
 
 ## D7: RTL support
 Status: proposed
@@ -191,4 +192,5 @@ Revisit if: The project grows and needs feature folders.
 | D1 versions | Next.js `16.4.6`, Bun `1.4.4` |
 | D4 | Lenis + ScrollTrigger |
 | D5 | shadcn/ui + Tailwind CSS |
+| D6 i18n | Custom locale shell (no next-intl); copy in `content/` |
 | D8 fonts | EN: Cormorant Garamond · FA: Vazirmatn |

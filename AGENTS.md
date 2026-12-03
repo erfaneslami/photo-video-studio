@@ -16,7 +16,7 @@ Read these files before big tasks:
 - React 19.3.1 / react-dom 19.3.1
 - Styling: Tailwind CSS 4.3.3 with shadcn/ui. Use only this one.
 - Animation: GSAP + ScrollTrigger + Lenis. No Three.js in v1.
-- i18n: next-intl (proposed, not in package.json yet). Languages: English (default, ltr) and Persian (rtl).
+- i18n: custom App Router locale shell (`app/[locale]/`, no next-intl). Languages: English (default, ltr) and Persian (rtl). Copy in `content/{en,fa}`.
 - Package manager: Bun 1.4.2. Use only this one.
 - Versions in `web/package.json` are the truth. Check the official docs of these
   versions before using any API. Do not use patterns from older versions.

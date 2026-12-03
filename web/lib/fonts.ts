@@ -12,5 +12,6 @@ export const fontFa = Vazirmatn({
   weight: ["400", "500", "600"],
   display: "swap",
   variable: "--font-fa",
-  preload: false, // EN is default until locale routing
+  // Keep FA out of the critical preload set; EN remains default LCP face
+  preload: false,
 });
