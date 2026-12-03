@@ -1,3 +1,5 @@
+import { Hero } from "@/components/sections/hero";
+import { Splash } from "@/components/sections/splash";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { getContent } from "@/lib/content";
 import { isLocale, type Locale } from "@/lib/i18n";
@@ -19,25 +21,17 @@ export default async function LocaleHomePage({
 
   return (
     <div className="flex flex-1 flex-col bg-background text-foreground">
-      <header className="flex items-center justify-between px-gutter py-6">
+      <header className="absolute start-0 end-0 top-0 z-20 flex w-full items-center justify-between px-gutter py-6">
         <p className="text-meta text-muted tracking-wide">
           {content.chrome.brandName}
         </p>
         <LanguageSwitcher locale={locale} label={switchLabel} />
       </header>
 
-      <main className="flex flex-1 flex-col gap-section px-gutter py-section">
-        <section>
-          <p className="text-meta text-muted">{content.splash.name}</p>
-          <h1 className="mt-4 text-display font-medium tracking-tight text-foreground">
-            {content.hero.headline}
-          </h1>
-          <p className="mt-4 max-w-prose text-body text-muted">
-            {content.hero.supporting}
-          </p>
-          <p className="mt-6 text-meta text-accent">{content.hero.ctaLabel}</p>
-        </section>
+      <Splash splash={content.splash} />
+      <Hero hero={content.hero} />
 
+      <main className="flex flex-col gap-section px-gutter py-section">
         <section>
           <h2 className="text-heading font-medium text-foreground">
             {content.about.title}
@@ -65,7 +59,7 @@ export default async function LocaleHomePage({
           </ul>
         </section>
 
-        <section>
+        <section id="contact">
           <h2 className="text-heading font-medium text-foreground">
             {content.contact.title}
           </h2>
