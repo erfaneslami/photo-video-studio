@@ -25,7 +25,7 @@ Check each box when that step is done.
   Build Splash, Hero, About, Services & packages, and Contact as server sections.
   Brand-first, one job per section, no hard-coded marketing text.
 
-- [ ] **Motion foundation**
+- [x] **Motion foundation**
   Set up GSAP, ScrollTrigger, and Lenis in small client wrappers only.
   Register plugins once, wire cleanup, and respect reduced motion.
 

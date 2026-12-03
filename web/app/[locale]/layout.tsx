@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { fontEn, fontFa } from "@/lib/fonts";
 import {
   getDirection,
@@ -40,7 +41,9 @@ export default async function LocaleLayout({
       dir={dir}
       className={`${fontEn.variable} ${fontFa.variable} ${fontClassName} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <SmoothScroll>{children}</SmoothScroll>
+      </body>
     </html>
   );
 }
