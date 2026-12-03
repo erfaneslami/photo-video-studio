@@ -35,8 +35,8 @@ Paths relative to `web/` (no `src/` directory; Next.js app root is `web/`):
 - components/sections/ : Hero, About, Services, Contact
 - components/motion/ : client components for animation
 - components/ui/ : small shared pieces
-- content/ : en and fa content files (all text and lists live here)
-- lib/ : helpers (animation setup, i18n)
+- content/ : typed en and fa modules + shared types (all text and lists live here)
+- lib/ : helpers (animation setup, i18n, `getContent(locale)`)
 - styles/ : global styles and design tokens
 - public/media/ : placeholder images and videos
 

@@ -7,13 +7,13 @@ import { swapLocalePrefix } from "@/lib/i18n";
 
 type LanguageSwitcherProps = {
   locale: Locale;
+  label: string;
 };
 
-export function LanguageSwitcher({ locale }: LanguageSwitcherProps) {
+export function LanguageSwitcher({ locale, label }: LanguageSwitcherProps) {
   const router = useRouter();
   const pathname = usePathname();
   const otherLocale: Locale = locale === "en" ? "fa" : "en";
-  const label = otherLocale === "en" ? "EN" : "FA";
   const nextPath = swapLocalePrefix(pathname, otherLocale);
 
   function handleClick(event: MouseEvent<HTMLAnchorElement>) {

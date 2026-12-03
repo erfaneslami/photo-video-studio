@@ -43,10 +43,13 @@ Language switcher: URL-only for v1; must preserve the current section hash. Plac
 
 | Kind | Where |
 |------|--------|
-| Copy, packages, project lists, social links, UI chrome | `content/en`, `content/fa` (same keys; under `web/`) |
-| Locale ↔ direction helpers | `lib/` (no message catalogs) |
+| Copy, packages, project lists, social links, UI chrome | Typed modules in `content/en`, `content/fa` + shared `content/types.ts` |
+| Content loader | `lib/content.ts` → `getContent(locale)` (uses `Locale` from `lib/i18n`) |
+| Locale ↔ direction helpers | `lib/i18n.ts` (no message catalogs) |
 | Placeholder images / posters | `public/media/` (under `web/`) |
 | Components | Receive content as props/data — no hard-coded marketing copy |
+
+Flow: URL `/fa` → `[locale]` param → `getContent('fa')` → section props. Language switch only changes the locale URL; content follows automatically.
 
 v1 is static files only. Replace placeholders later without rewriting section components.
 
@@ -74,7 +77,7 @@ docs/                    # repo root (not under web/)
 ## Unsure / still open
 
 1. Language switcher placement / visual treatment (behavior locked: URL-only, preserve hash).
-2. ~~i18n package~~ — accepted custom shell (D6); copy only in `content/`.
+2. ~~i18n package / content format~~ — D6 custom shell + D11 typed modules + `getContent(locale)`.
 3. Splash skip / enter control and full reduced-motion fallback behavior.
 4. Fonts (D8): English Cormorant Garamond; Persian Vazirmatn — accepted.
 5. Whether sections need a thin client wrapper for ScrollTrigger refs, or motion parents own all animated nodes.

@@ -117,13 +117,14 @@ Risks / what to check: Decide hosting (video service or CDN) before shipping rea
 Revisit if: A real showreel is too large for the loop approach, or before first real video upload.
 
 ## D11: Content structure
-Status: proposed
+Status: accepted
 Date: 2026-11-30
-Decision: Text, project lists, packages, and social links live in data files per language (`content/en`, `content/fa`). Components receive content as data.
-Why: Placeholders can be replaced by real content without touching components.
-Rejected options: Hard-coded text inside components.
-Risks / what to check: Keep the same keys in both languages.
-Revisit if: A CMS is added later.
+Updated: 2026-12-03
+Decision: Typed TypeScript content modules under `web/content/en` and `web/content/fa` with a shared `content/types.ts`. `getContent(locale)` in `web/lib/content.ts` returns the module for the active `Locale` from D6. Server pages/layouts load content and pass it as props. Identical keys enforced by TypeScript (`satisfies`).
+Why: Matches the custom locale shell (URL locale → content bundle). Compile-time key parity beats JSON for a 2-locale static site. No second message catalog beside `content/`.
+Rejected options: Hard-coded text in components. JSON-only dictionaries. Single `{ en, fa }` mega-file. next-intl / ICU message files for marketing copy. Client-side string swapping.
+Risks / what to check: Keep EN/FA shapes identical. Use an explicit import map in `getContent` (no dynamic path). Mark open copy as `[PLACEHOLDER: …]`; do not invent final prices or social URLs.
+Revisit if: A CMS is added, or non-devs need to edit copy without touching TypeScript.
 
 ## D12: Hosting
 Status: proposed (leave until deploy)
@@ -194,3 +195,4 @@ Revisit if: The project grows and needs feature folders.
 | D5 | shadcn/ui + Tailwind CSS |
 | D6 i18n | Custom locale shell (no next-intl); copy in `content/` |
 | D8 fonts | EN: Cormorant Garamond · FA: Vazirmatn |
+| D11 content | Typed TS modules + `getContent(locale)`; shared types |

@@ -13,12 +13,12 @@ Check each box when that step is done.
   Define dark B&W tokens, spacing, and type scale in one place.
   Load English and Persian fonts with Next.js font tools.
 
-- [ ] **Locale routing and RTL**
+- [x] **Locale routing and RTL**
   Add `/en` and `/fa` routes with `lang` / `dir` on the document.
   Wire i18n, logical CSS, and a language switcher that keeps the section hash.
 
-- [ ] **Content files**
-  Put all copy, packages, and social links in `content/en` and `content/fa`.
+- [x] **Content files**
+  Typed modules in `content/en` and `content/fa` + `getContent(locale)`.
   Keep identical keys; use clearly marked placeholders where real text is open.
 
 - [ ] **Core sections**
