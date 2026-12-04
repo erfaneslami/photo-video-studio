@@ -116,7 +116,6 @@ function ThumbLayers({ slides }: { slides: SampleSlide[] }) {
             height={slide.startBottomImage.height}
             sizes="(max-width: 768px) 70vw, 35vw"
             className="h-full w-full object-cover"
-            unoptimized
           />
         </div>
       ))}
@@ -141,7 +140,6 @@ function EndLayers({ slides }: { slides: SampleSlide[] }) {
             height={slide.endImage.height}
             sizes="(max-width: 768px) 100vw, 50vw"
             className="h-full w-full object-cover"
-            unoptimized
           />
         </div>
       ))}
@@ -165,8 +163,8 @@ function DescriptionLayers({ slides }: { slides: SampleSlide[] }) {
               data-samples-layer="description"
               className={[
                 index === 0
-                  ? "relative z-[1] bg-surface px-5 py-4 text-body text-foreground shadow-sm"
-                  : "absolute inset-0 z-0 bg-surface px-5 py-4 text-body text-foreground opacity-0 shadow-sm [visibility:hidden]",
+                  ? "relative z-[1] bg-surface/50 px-5 py-4 text-body text-foreground shadow-sm"
+                  : "absolute inset-0 z-0 bg-surface/50 px-5 py-4 text-body text-foreground opacity-0 shadow-sm [visibility:hidden]",
               ].join(" ")}
             >
               <p>{slide.description}</p>
