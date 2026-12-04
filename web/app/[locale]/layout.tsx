@@ -39,19 +39,23 @@ export default async function LocaleLayout({
     <html
       lang={lang}
       dir={dir}
-      className={`${fontEn.variable} ${fontFa.variable} ${fontClassName} h-full antialiased`}
-      // Boot script may set data-splash-lock before hydrate (same pattern as theme scripts).
+      className={`${fontEn.variable} ${fontFa.variable} ${fontClassName} antialiased`}
+      // Boot script may set splash attrs before hydrate (same pattern as theme scripts).
       suppressHydrationWarning
     >
       <head>
-        {/* Locks scroll before paint on first visit so the scrollbar cannot flash under splash. */}
+        {/*
+          Start splash handoff before paint. Do NOT set data-splash-lock here —
+          overflow:hidden before hydrate bricks iPhone scroll if JS is late/fails.
+          Also clear any stale lock + hard-failsafe unlock after 4s.
+        */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{if(sessionStorage.getItem("ags-splash-seen")==="1")return;if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;document.documentElement.setAttribute("data-splash-lock","");}catch(e){}})();`,
+            __html: `(function(){try{var r=document.documentElement;r.removeAttribute("data-splash-lock");if(sessionStorage.getItem("ags-splash-seen")==="1")return;if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;r.setAttribute("data-splash-active","");setTimeout(function(){r.removeAttribute("data-splash-lock");},4000);}catch(e){}})();`,
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-dvh flex flex-col">
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>

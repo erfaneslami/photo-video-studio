@@ -1,6 +1,6 @@
 "use client";
 
-import { prefersReducedMotion } from "@/lib/motion";
+import { isDesktopPointer, prefersReducedMotion } from "@/lib/motion";
 import { setScrollLocked, syncScrollLockFromDom } from "@/lib/scroll-lock";
 import { SPLASH_SEEN_KEY } from "@/lib/splash-session";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
@@ -15,6 +15,9 @@ type SplashHandoffProps = {
 
 /** Survives React Strict Mode effect cleanup — that was canceling in-effect timers. */
 let pageFailsafeId: number | null = null;
+
+/** Module-level so a Strict Mode remount cannot leave the overlay interactive. */
+let splashFinished = false;
 
 function hasSeenSplash(): boolean {
   try {
@@ -33,7 +36,7 @@ function markSplashSeen() {
 }
 
 function shouldSkipSplash(): boolean {
-  return hasSeenSplash() || prefersReducedMotion();
+  return hasSeenSplash() || prefersReducedMotion() || splashFinished;
 }
 
 function clearPageFailsafe() {
@@ -44,10 +47,21 @@ function clearPageFailsafe() {
 }
 
 /**
+ * Hide the overlay in the DOM before clearing the scroll lock.
+ * Must not depend on React state — unlock used to cancel the CSS animation and
+ * snap the layer visible until the next paint (breaks touch scroll on iPhone).
+ */
+function hideSplashOverlay() {
+  document.documentElement.removeAttribute("data-splash-active");
+  document.querySelectorAll("[data-splash-layer]").forEach((el) => {
+    el.setAttribute("data-splash-done", "");
+  });
+}
+
+/**
  * First-visit splash → hero.
- * Visual handoff is CSS (`html[data-splash-lock] [data-splash-layer]`).
- * JS only unlocks scroll / marks session — timers are module-scoped so Strict
- * Mode cleanup cannot leave the overlay up forever.
+ * Visual handoff is CSS (`html[data-splash-active] [data-splash-layer]`).
+ * Overflow lock is desktop-pointer only — never lock scroll on iPhone.
  */
 export function SplashHandoff({ splash, hero }: SplashHandoffProps) {
   const splashRef = useRef<HTMLDivElement>(null);
@@ -59,12 +73,20 @@ export function SplashHandoff({ splash, hero }: SplashHandoffProps) {
     const layer = splashRef.current;
 
     syncScrollLockFromDom();
+    // Always clear any leftover boot lock first (especially on iPhone).
+    setScrollLocked(false);
 
     const dismiss = () => {
-      if (doneRef.current) return;
+      const firstFinish = !splashFinished;
+      splashFinished = true;
       doneRef.current = true;
-      clearPageFailsafe();
-      markSplashSeen();
+
+      if (firstFinish) {
+        clearPageFailsafe();
+        markSplashSeen();
+      }
+
+      hideSplashOverlay();
       setScrollLocked(false);
       setDismissed(true);
     };
@@ -74,10 +96,12 @@ export function SplashHandoff({ splash, hero }: SplashHandoffProps) {
       return;
     }
 
-    setScrollLocked(true);
+    document.documentElement.setAttribute("data-splash-active", "");
+    // Desktop only: hide scrollbar under splash. iPhone keeps scroll free.
+    if (isDesktopPointer()) {
+      setScrollLocked(true);
+    }
 
-    // Only treat as already-done when the handoff animation exists and finished
-    // (empty getAnimations() must NOT dismiss — [].every() is true).
     const handoffAnims = (layer.getAnimations?.() ?? []).filter(
       (animation) =>
         animation instanceof CSSAnimation &&
@@ -91,15 +115,15 @@ export function SplashHandoff({ splash, hero }: SplashHandoffProps) {
       return;
     }
 
-    const onAnimationEnd = (event: AnimationEvent) => {
+    const onAnimationComplete = (event: AnimationEvent) => {
       if (event.target !== layer) return;
       if (event.animationName !== "splash-handoff") return;
       dismiss();
     };
 
-    layer.addEventListener("animationend", onAnimationEnd);
+    layer.addEventListener("animationend", onAnimationComplete);
+    layer.addEventListener("animationcancel", onAnimationComplete);
 
-    // Module-level failsafe: NOT cleared on effect cleanup (Strict Mode safe).
     if (pageFailsafeId === null) {
       pageFailsafeId = window.setTimeout(dismiss, SPLASH_FAILSAFE_MS);
     }
@@ -111,27 +135,26 @@ export function SplashHandoff({ splash, hero }: SplashHandoffProps) {
     window.addEventListener("pageshow", onPageShow);
 
     return () => {
-      layer.removeEventListener("animationend", onAnimationEnd);
+      layer.removeEventListener("animationend", onAnimationComplete);
+      layer.removeEventListener("animationcancel", onAnimationComplete);
       window.removeEventListener("pageshow", onPageShow);
-      // Do not unlock or clear pageFailsafe here — Strict Mode was aborting the handoff.
     };
   }, []);
 
   return (
     <div>
-      <div
-        ref={splashRef}
-        data-splash-layer
-        aria-hidden={dismissed ? true : undefined}
-        className={
-          dismissed
-            ? "pointer-events-none invisible fixed inset-0 z-50 bg-background"
-            : "fixed inset-0 z-50 bg-background"
-        }
-      >
-        {splash}
-      </div>
-      <div inert={dismissed ? undefined : true}>{hero}</div>
+      {!dismissed ? (
+        <div
+          ref={splashRef}
+          data-splash-layer
+          // Never capture gestures — overlay is visual-only (iPhone-safe).
+          className="pointer-events-none fixed inset-0 z-50 bg-background"
+        >
+          {splash}
+        </div>
+      ) : null}
+      {/* aria-hidden only — never use `inert` (blocks iPhone touch scroll). */}
+      <div aria-hidden={dismissed ? undefined : true}>{hero}</div>
     </div>
   );
 }

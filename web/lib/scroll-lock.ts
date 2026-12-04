@@ -6,10 +6,23 @@ const listeners = new Set<ScrollLockListener>();
 function applyDocumentOverflow(next: boolean) {
   if (typeof document === "undefined") return;
 
+  const root = document.documentElement;
+  const body = document.body;
+
   if (next) {
-    document.documentElement.setAttribute("data-splash-lock", "");
-  } else {
-    document.documentElement.removeAttribute("data-splash-lock");
+    root.setAttribute("data-splash-lock", "");
+    return;
+  }
+
+  root.removeAttribute("data-splash-lock");
+  // iOS Safari can keep an inline overflow from Lenis / prior locks; clear it.
+  root.style.removeProperty("overflow");
+  root.style.removeProperty("overflow-x");
+  root.style.removeProperty("overflow-y");
+  if (body) {
+    body.style.removeProperty("overflow");
+    body.style.removeProperty("overflow-x");
+    body.style.removeProperty("overflow-y");
   }
 }
 

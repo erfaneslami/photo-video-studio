@@ -22,7 +22,7 @@ const PANE_NAMES = [
 const SLIDE_HOLD_DURATION = 1.4;
 
 /**
- * Pins Samples and scrubs per-pane black wipe transitions (5 overlays).
+ * Pins Samples and scrubs per-pane wipe transitions.
  * Skips pin/wipe when prefers-reduced-motion.
  */
 export function SamplesSlides({ direction, children }: SamplesSlidesProps) {
@@ -107,7 +107,8 @@ export function SamplesSlides({ direction, children }: SamplesSlidesProps) {
               return `+=${holdScroll + transitionScroll}`;
             },
             pin: true,
-            scrub: true,
+            // Cinematic lag (skill: scrub 0.8–1.4); helps Samples track Lenis on iPhone.
+            scrub: 1,
             anticipatePin: 1,
             invalidateOnRefresh: true,
           },

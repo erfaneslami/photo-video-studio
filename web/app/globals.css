@@ -38,7 +38,10 @@ body {
   font-family: var(--font-en), serif;
 }
 
-/* Set before paint by layout boot script; cleared when splash dismisses. */
+/*
+ * Scroll lock only (overflow). Kept separate from the handoff animation so
+ * clearing the lock cannot cancel the fade and snap the overlay back visible.
+ */
 html[data-splash-lock],
 html[data-splash-lock] body {
   overflow: hidden !important;
@@ -48,6 +51,7 @@ html[data-splash-lock] body {
 /*
  * Handoff is CSS-driven so React Strict Mode / prerender timer cleanup cannot
  * leave the overlay stuck. ~2s hold + ~1s fade.
+ * Uses data-splash-active (not the lock attribute).
  */
 @keyframes splash-handoff {
   0%,
@@ -61,12 +65,20 @@ html[data-splash-lock] body {
   }
 }
 
-html[data-splash-lock] [data-splash-layer] {
+html[data-splash-active] [data-splash-layer]:not([data-splash-done]) {
   animation: splash-handoff 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+/* Dismiss marker — survives removing data-splash-active / data-splash-lock. */
+[data-splash-layer][data-splash-done] {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html[data-splash-lock] [data-splash-layer] {
+  html[data-splash-active] [data-splash-layer],
+  [data-splash-layer] {
     animation: none;
     opacity: 0;
     visibility: hidden;
