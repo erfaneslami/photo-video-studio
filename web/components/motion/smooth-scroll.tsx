@@ -2,6 +2,7 @@
 
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { MOTION_OK_QUERY } from "@/lib/motion";
+import { subscribeScrollLock, syncScrollLockFromDom } from "@/lib/scroll-lock";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import type { ReactNode } from "react";
@@ -16,6 +17,7 @@ type SmoothScrollProps = {
  */
 export function SmoothScroll({ children }: SmoothScrollProps) {
   useGSAP(() => {
+    syncScrollLockFromDom();
     const mm = gsap.matchMedia();
 
     mm.add(MOTION_OK_QUERY, () => {
@@ -32,11 +34,22 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
         lenis.raf(time * 1000);
       };
 
+      const onLockChange = (locked: boolean) => {
+        if (locked) {
+          lenis.stop();
+        } else {
+          lenis.start();
+        }
+      };
+
       lenis.on("scroll", onScroll);
       gsap.ticker.add(onTick);
       gsap.ticker.lagSmoothing(0);
 
+      const unsubscribeLock = subscribeScrollLock(onLockChange);
+
       return () => {
+        unsubscribeLock();
         lenis.off("scroll", onScroll);
         gsap.ticker.remove(onTick);
         lenis.destroy();

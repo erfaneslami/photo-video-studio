@@ -29,7 +29,7 @@ Check each box when that step is done.
   Set up GSAP, ScrollTrigger, and Lenis in small client wrappers only.
   Register plugins once, wire cleanup, and respect reduced motion.
 
-- [ ] **Splash and hero transition**
+- [x] **Splash and hero transition**
   Ship the splash entrance and the animated handoff into the hero.
   Keep it premium on mid-range phones without layout thrashing.
 

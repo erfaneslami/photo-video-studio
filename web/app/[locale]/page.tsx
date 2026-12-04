@@ -1,3 +1,4 @@
+import { SplashHandoff } from "@/components/motion/splash-handoff";
 import { Hero } from "@/components/sections/hero";
 import { Splash } from "@/components/sections/splash";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
@@ -28,8 +29,10 @@ export default async function LocaleHomePage({
         <LanguageSwitcher locale={locale} label={switchLabel} />
       </header>
 
-      <Splash splash={content.splash} />
-      <Hero hero={content.hero} />
+      <SplashHandoff
+        splash={<Splash splash={content.splash} />}
+        hero={<Hero hero={content.hero} />}
+      />
 
       <main className="flex flex-col gap-section px-gutter py-section">
         <section>

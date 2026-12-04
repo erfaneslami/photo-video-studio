@@ -38,6 +38,42 @@ body {
   font-family: var(--font-en), serif;
 }
 
+/* Set before paint by layout boot script; cleared when splash dismisses. */
+html[data-splash-lock],
+html[data-splash-lock] body {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+/*
+ * Handoff is CSS-driven so React Strict Mode / prerender timer cleanup cannot
+ * leave the overlay stuck. ~2s hold + ~1s fade.
+ */
+@keyframes splash-handoff {
+  0%,
+  66% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+html[data-splash-lock] [data-splash-layer] {
+  animation: splash-handoff 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-splash-lock] [data-splash-layer] {
+    animation: none;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
 html[lang="fa"] body {
   font-family: var(--font-fa), sans-serif;
 }

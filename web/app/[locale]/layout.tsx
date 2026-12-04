@@ -40,7 +40,17 @@ export default async function LocaleLayout({
       lang={lang}
       dir={dir}
       className={`${fontEn.variable} ${fontFa.variable} ${fontClassName} h-full antialiased`}
+      // Boot script may set data-splash-lock before hydrate (same pattern as theme scripts).
+      suppressHydrationWarning
     >
+      <head>
+        {/* Locks scroll before paint on first visit so the scrollbar cannot flash under splash. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{if(sessionStorage.getItem("ags-splash-seen")==="1")return;if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;document.documentElement.setAttribute("data-splash-lock","");}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className="min-h-full flex flex-col">
         <SmoothScroll>{children}</SmoothScroll>
       </body>
