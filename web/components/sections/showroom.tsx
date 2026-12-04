@@ -5,28 +5,26 @@ type ShowroomProps = {
   showroom: SiteContent["showroom"];
 };
 
-function ShowMoreLabel({ parts }: { parts: ShowMoreParts }) {
+const LABEL_REST =
+  "whitespace-nowrap text-[clamp(2.5rem,6vw+1rem,4.5rem)] font-bold leading-[0.95] tracking-tight";
+
+/** Large native glyphs so transform zoom stays sharp on phones. */
+const LABEL_HIRES =
+  "pointer-events-none absolute start-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 scale-[0.18] whitespace-nowrap text-[min(52vw,18rem)] font-bold leading-[0.95] tracking-tight text-accent will-change-transform motion-reduce:static motion-reduce:inset-auto motion-reduce:translate-x-0 motion-reduce:translate-y-0 motion-reduce:scale-100 motion-reduce:text-[clamp(2.5rem,6vw+1rem,4.5rem)]";
+
+function ShowMoreLabelParts({ parts }: { parts: ShowMoreParts }) {
   if (parts.mode === "letterO") {
-    // Inline spans (not flex) so "Show" + space + "m" + "o" + "re" kern like one word.
     return (
-      <span
-        data-show-more-label
-        aria-hidden="true"
-        className="whitespace-nowrap text-[clamp(2.5rem,6vw+1rem,4.5rem)] font-bold leading-[0.95] tracking-tight text-accent"
-      >
+      <>
         <span data-portal-flank>{parts.before}</span>
         <span data-portal-aperture>{parts.portal}</span>
         <span data-portal-flank>{parts.after}</span>
-      </span>
+      </>
     );
   }
 
   return (
-    <span
-      data-show-more-label
-      aria-hidden="true"
-      className="whitespace-nowrap text-[clamp(2.5rem,6vw+1rem,4.5rem)] font-bold leading-[0.95] tracking-tight text-accent"
-    >
+    <>
       <span data-portal-flank>{parts.before}</span>
       <span
         data-portal-gap
@@ -34,7 +32,29 @@ function ShowMoreLabel({ parts }: { parts: ShowMoreParts }) {
         className="inline-block w-[0.35em]"
       />
       <span data-portal-flank>{parts.after}</span>
-    </span>
+    </>
+  );
+}
+
+function ShowMoreLabel({ parts }: { parts: ShowMoreParts }) {
+  return (
+    <>
+      {/* Invisible sizer keeps the tile button at resting type size */}
+      <span
+        data-show-more-sizer
+        aria-hidden="true"
+        className={`${LABEL_REST} invisible`}
+      >
+        <ShowMoreLabelParts parts={parts} />
+      </span>
+      <span
+        data-show-more-label
+        aria-hidden="true"
+        className={LABEL_HIRES}
+      >
+        <ShowMoreLabelParts parts={parts} />
+      </span>
+    </>
   );
 }
 
@@ -79,7 +99,7 @@ export function Showroom({ showroom }: ShowroomProps) {
         >
           <button
             type="button"
-            className="group relative flex aspect-[4/3] w-full flex-col items-center justify-center bg-transparent px-6 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+            className="group relative flex aspect-[4/3] w-full flex-col items-center justify-center overflow-visible bg-transparent px-6 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
             aria-label={showroom.showMoreLabel}
           >
             <span

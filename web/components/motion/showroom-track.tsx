@@ -72,13 +72,17 @@ export function ShowroomTrack({
         "[data-showroom-more]",
       );
       const label = scope.querySelector<HTMLElement>("[data-show-more-label]");
+      const sizer = scope.querySelector<HTMLElement>("[data-show-more-sizer]");
       const chrome = scope.querySelector<HTMLElement>("[data-show-more-chrome]");
-      const flanks = scope.querySelectorAll<HTMLElement>("[data-portal-flank]");
       const tiles = scope.querySelectorAll<HTMLElement>("[data-showroom-tile]");
       const contact = scope.querySelector<HTMLElement>("[data-contact-layer]");
+      // Only the hi-res label (not the invisible sizer) owns portal targets.
       const aperture =
-        scope.querySelector<HTMLElement>("[data-portal-aperture]") ??
-        scope.querySelector<HTMLElement>("[data-portal-gap]");
+        label?.querySelector<HTMLElement>("[data-portal-aperture]") ??
+        label?.querySelector<HTMLElement>("[data-portal-gap]") ??
+        null;
+      const flanks =
+        label?.querySelectorAll<HTMLElement>("[data-portal-flank]") ?? null;
 
       if (!portal || !root || !track || !firstTile || !showMore) return;
 
@@ -111,9 +115,24 @@ export function ShowroomTrack({
         }
 
         gsap.set(track, { x: 0 });
+
+        // Hi-res glyphs rendered large; start scaled down to resting visual size.
+        const restPx = sizer
+          ? parseFloat(getComputedStyle(sizer).fontSize)
+          : 72;
+        const hiPx = label
+          ? parseFloat(getComputedStyle(label).fontSize)
+          : restPx;
+        const restScale = hiPx > 0 ? restPx / hiPx : 1;
+
         if (label) {
           gsap.set(label, {
-            clearProps: "transform,transformOrigin,opacity,visibility",
+            xPercent: -50,
+            yPercent: -50,
+            scale: restScale,
+            transformOrigin: aperture
+              ? apertureOrigin(label, aperture)
+              : "50% 50%",
           });
         }
 
@@ -163,10 +182,18 @@ export function ShowroomTrack({
           // Phase B — grow type; lift so the O sits higher as it scales
           tl.fromTo(
             label,
-            { scale: 1, y: 0, transformOrigin: origin },
             {
-              scale: 14,
+              scale: restScale,
+              y: 0,
+              xPercent: -50,
+              yPercent: -50,
+              transformOrigin: origin,
+            },
+            {
+              scale: restScale * 14,
               y: () => -window.innerHeight * 0.18,
+              xPercent: -50,
+              yPercent: -50,
               transformOrigin: origin,
               ease: "none",
               duration: 0.75,
@@ -183,8 +210,10 @@ export function ShowroomTrack({
           tl.to(
             label,
             {
-              scale: 55,
+              scale: restScale * 55,
               y: () => -window.innerHeight * 0.28,
+              xPercent: -50,
+              yPercent: -50,
               transformOrigin: origin,
               ease: "none",
               duration: 1,
@@ -192,7 +221,7 @@ export function ShowroomTrack({
             1.75,
           );
 
-          if (flanks.length > 0) {
+          if (flanks && flanks.length > 0) {
             tl.to(flanks, { autoAlpha: 0, duration: 0.35 }, 1.9);
           }
 
@@ -229,7 +258,7 @@ export function ShowroomTrack({
           if (chrome) {
             gsap.set(chrome, { clearProps: "opacity,visibility" });
           }
-          if (flanks.length > 0) {
+          if (flanks && flanks.length > 0) {
             gsap.set(flanks, { clearProps: "opacity,visibility" });
           }
           gsap.set(tiles, { clearProps: "opacity,visibility" });
