@@ -56,34 +56,6 @@ export default async function LocaleHomePage({
         </div>
       </ShowroomTrack>
 
-      <main className="flex flex-col gap-section px-gutter py-section">
-        <section>
-          <h2 className="text-heading font-medium text-foreground">
-            {content.about.title}
-          </h2>
-          <p className="mt-4 max-w-prose text-body text-muted">
-            {content.about.body}
-          </p>
-        </section>
-
-        <section id="services">
-          <h2 className="text-heading font-medium text-foreground">
-            {content.services.title}
-          </h2>
-          <p className="mt-4 max-w-prose text-body text-muted">
-            {content.services.intro}
-          </p>
-          <ul className="mt-6 flex flex-col gap-4">
-            {content.services.packages.map((pkg) => (
-              <li key={pkg.id} className="text-body text-muted">
-                <span className="text-foreground">{pkg.name}</span>
-                {" — "}
-                {pkg.priceLabel}
-              </li>
-            ))}
-          </ul>
-        </section>
-      </main>
     </div>
   );
 }
