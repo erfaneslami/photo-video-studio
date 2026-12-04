@@ -38,8 +38,8 @@ Check each box when that step is done.
   Mirror direction from one shared `ltr` / `rtl` value.
 
 - [ ] **Media placeholders**
-  Add hero portrait, posters, and short muted loops under `public/media/`.
-  Priority-load only the hero image; lazy-load everything else.
+  Hero portrait cutout is in `public/media/hero-portrait.png` (Sample A layout on home).
+  Still open: posters and short muted loops; priority-load only the hero image.
 
 - [ ] **Polish and accessibility**
   Verify contrast, keyboard use, alt text, and reduced-motion fallbacks.

@@ -1,5 +1,5 @@
 export const hero = {
-  headline: "[PLACEHOLDER: عنوان هیرو]",
-  supporting: "[PLACEHOLDER: جملهٔ کوتاه پشتیبان برای هیرو]",
-  ctaLabel: "[PLACEHOLDER: دکمه تماس]",
+  headline: "بهترین خاطرات زندگی‌تان را ثبت می‌کنیم",
+  supporting: "عکاسی و فیلم‌برداری لوکس عروسی.",
+  ctaLabel: "پیام در اینستاگرام",
 };
