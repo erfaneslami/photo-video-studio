@@ -45,13 +45,6 @@ coverage/
 .turbo
 *.pem
 
-# large media (host externally; keep placeholders under public/media)
-*.mp4
-*.mov
-*.webm
-*.mkv
-*.avi
-
 # OS
 .DS_Store
 Thumbs.db

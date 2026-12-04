@@ -1,0 +1,61 @@
+import type { ShowroomContent } from "@/content/types";
+
+export const showroom = {
+  showMoreLabel: "Show more",
+  items: [
+    {
+      id: "showroom-01",
+      title: "Ceremony film",
+      posterSrc: "/media/showroom/01-poster.svg",
+      posterAlt: "Ceremony film sample",
+      videoSrc: "/media/showroom/01.mp4",
+      width: 1200,
+      height: 900,
+    },
+    {
+      id: "showroom-02",
+      title: "Portrait reel",
+      posterSrc: "/media/showroom/02-poster.svg",
+      posterAlt: "Portrait reel sample",
+      videoSrc: "/media/showroom/02.mp4",
+      width: 1200,
+      height: 900,
+    },
+    {
+      id: "showroom-03",
+      title: "Reception cut",
+      posterSrc: "/media/showroom/03-poster.svg",
+      posterAlt: "Reception cut sample",
+      videoSrc: "/media/showroom/03.mp4",
+      width: 1200,
+      height: 900,
+    },
+    {
+      id: "showroom-04",
+      title: "Details",
+      posterSrc: "/media/showroom/04-poster.svg",
+      posterAlt: "Details sample",
+      videoSrc: "/media/showroom/04.mp4",
+      width: 1200,
+      height: 900,
+    },
+    {
+      id: "showroom-05",
+      title: "First look",
+      posterSrc: "/media/showroom/05-poster.svg",
+      posterAlt: "First look sample",
+      videoSrc: "/media/showroom/05.mp4",
+      width: 1200,
+      height: 900,
+    },
+    {
+      id: "showroom-06",
+      title: "Dance floor",
+      posterSrc: "/media/showroom/06-poster.svg",
+      posterAlt: "Dance floor sample",
+      videoSrc: "/media/showroom/06.mp4",
+      width: 1200,
+      height: 900,
+    },
+  ],
+} satisfies ShowroomContent;

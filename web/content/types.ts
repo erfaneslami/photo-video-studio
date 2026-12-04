@@ -43,6 +43,22 @@ export type OfferContent = {
   paragraphs: OfferParagraph[];
 };
 
+export type ShowroomItem = {
+  id: string;
+  title: string;
+  posterSrc: string;
+  posterAlt: string;
+  /** Local or remote muted loop path; null = poster only. */
+  videoSrc: string | null;
+  width: number;
+  height: number;
+};
+
+export type ShowroomContent = {
+  showMoreLabel: string;
+  items: ShowroomItem[];
+};
+
 export type SiteContent = {
   chrome: {
     brandName: string;
@@ -59,6 +75,7 @@ export type SiteContent = {
   };
   samples: SamplesContent;
   offer: OfferContent;
+  showroom: ShowroomContent;
   about: {
     title: string;
     body: string;

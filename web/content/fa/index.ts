@@ -6,6 +6,7 @@ import { hero } from "./hero";
 import { offer } from "./offer";
 import { samples } from "./samples";
 import { services } from "./services";
+import { showroom } from "./showroom";
 import { splash } from "./splash";
 
 export const content = {
@@ -14,6 +15,7 @@ export const content = {
   hero,
   samples,
   offer,
+  showroom,
   about,
   services,
   contact,

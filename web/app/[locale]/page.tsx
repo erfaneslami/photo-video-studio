@@ -1,9 +1,11 @@
 import { OfferParagraphs } from "@/components/motion/offer-paragraphs";
 import { SamplesSlides } from "@/components/motion/samples-slides";
+import { ShowroomTrack } from "@/components/motion/showroom-track";
 import { SplashHandoff } from "@/components/motion/splash-handoff";
 import { Hero } from "@/components/sections/hero";
 import { Offer } from "@/components/sections/offer";
 import { Samples } from "@/components/sections/samples";
+import { Showroom } from "@/components/sections/showroom";
 import { Splash } from "@/components/sections/splash";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { getContent } from "@/lib/content";
@@ -45,6 +47,10 @@ export default async function LocaleHomePage({
       <OfferParagraphs>
         <Offer offer={content.offer} />
       </OfferParagraphs>
+
+      <ShowroomTrack direction={getDirection(locale)}>
+        <Showroom showroom={content.showroom} />
+      </ShowroomTrack>
 
       <main className="flex flex-col gap-section px-gutter py-section">
         <section>

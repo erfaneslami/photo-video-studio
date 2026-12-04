@@ -1,0 +1,61 @@
+import type { ShowroomContent } from "@/content/types";
+
+export const showroom = {
+  showMoreLabel: "بیشتر ببینید",
+  items: [
+    {
+      id: "showroom-01",
+      title: "فیلم مراسم",
+      posterSrc: "/media/showroom/01-poster.svg",
+      posterAlt: "نمونه فیلم مراسم",
+      videoSrc: "/media/showroom/01.mp4",
+      width: 1200,
+      height: 900,
+    },
+    {
+      id: "showroom-02",
+      title: "ریل پرتره",
+      posterSrc: "/media/showroom/02-poster.svg",
+      posterAlt: "نمونه ریل پرتره",
+      videoSrc: "/media/showroom/02.mp4",
+      width: 1200,
+      height: 900,
+    },
+    {
+      id: "showroom-03",
+      title: "برش پذیرایی",
+      posterSrc: "/media/showroom/03-poster.svg",
+      posterAlt: "نمونه برش پذیرایی",
+      videoSrc: "/media/showroom/03.mp4",
+      width: 1200,
+      height: 900,
+    },
+    {
+      id: "showroom-04",
+      title: "جزئیات",
+      posterSrc: "/media/showroom/04-poster.svg",
+      posterAlt: "نمونه جزئیات",
+      videoSrc: "/media/showroom/04.mp4",
+      width: 1200,
+      height: 900,
+    },
+    {
+      id: "showroom-05",
+      title: "اولین نگاه",
+      posterSrc: "/media/showroom/05-poster.svg",
+      posterAlt: "نمونه اولین نگاه",
+      videoSrc: "/media/showroom/05.mp4",
+      width: 1200,
+      height: 900,
+    },
+    {
+      id: "showroom-06",
+      title: "رقص",
+      posterSrc: "/media/showroom/06-poster.svg",
+      posterAlt: "نمونه رقص",
+      videoSrc: "/media/showroom/06.mp4",
+      width: 1200,
+      height: 900,
+    },
+  ],
+} satisfies ShowroomContent;

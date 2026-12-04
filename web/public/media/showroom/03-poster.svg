@@ -1,0 +1,8 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="Showroom 03 poster placeholder">
+  <rect width="1280" height="720" fill="#12110f"/>
+  <rect x="40" y="40" width="1200" height="640" fill="#1a1917" stroke="#2e2b26" stroke-width="2"/>
+  <circle cx="640" cy="340" r="48" fill="none" stroke="#c4b49a" stroke-width="3"/>
+  <polygon points="628,314 628,366 672,340" fill="#c4b49a"/>
+  <text x="640" y="460" fill="#9a948a" font-family="Georgia, serif" font-size="40" text-anchor="middle">03</text>
+  <text x="640" y="510" fill="#5c574e" font-family="Georgia, serif" font-size="20" text-anchor="middle">SHOWROOM</text>
+</svg>
