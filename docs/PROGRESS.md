@@ -24,6 +24,7 @@ Check each box when that step is done.
 - [ ] **Core sections**
   Build Splash, Hero, About, Services & packages, and Contact as server sections.
   Brand-first, one job per section, no hard-coded marketing text.
+  Samples (`#samples`) split-grid + wipe slides are in; About / Services / Contact section components still open.
 
 - [x] **Motion foundation**
   Set up GSAP, ScrollTrigger, and Lenis in small client wrappers only.
@@ -39,6 +40,7 @@ Check each box when that step is done.
 
 - [ ] **Media placeholders**
   Hero portrait cutout is in `public/media/hero-portrait.png` (Sample A layout on home).
+  Samples uses lightweight SVGs under `public/media/samples/`.
   Still open: posters and short muted loops; priority-load only the hero image.
 
 - [ ] **Polish and accessibility**

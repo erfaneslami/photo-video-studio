@@ -1,9 +1,11 @@
+import { SamplesSlides } from "@/components/motion/samples-slides";
 import { SplashHandoff } from "@/components/motion/splash-handoff";
 import { Hero } from "@/components/sections/hero";
+import { Samples } from "@/components/sections/samples";
 import { Splash } from "@/components/sections/splash";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { getContent } from "@/lib/content";
-import { isLocale, type Locale } from "@/lib/i18n";
+import { getDirection, isLocale, type Locale } from "@/lib/i18n";
 import { notFound } from "next/navigation";
 
 export default async function LocaleHomePage({
@@ -33,6 +35,10 @@ export default async function LocaleHomePage({
         splash={<Splash splash={content.splash} />}
         hero={<Hero hero={content.hero} />}
       />
+
+      <SamplesSlides direction={getDirection(locale)}>
+        <Samples samples={content.samples} />
+      </SamplesSlides>
 
       <main className="flex flex-col gap-section px-gutter py-section">
         <section>

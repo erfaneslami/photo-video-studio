@@ -14,7 +14,7 @@ type SplashHandoffProps = {
 };
 
 /** Survives React Strict Mode effect cleanup — that was canceling in-effect timers. */
-let pageFailsafeId: ReturnType<typeof setTimeout> | null = null;
+let pageFailsafeId: number | null = null;
 
 function hasSeenSplash(): boolean {
   try {

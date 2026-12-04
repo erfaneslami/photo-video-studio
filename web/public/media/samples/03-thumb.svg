@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-label="Sample 03 thumb placeholder">
+  <rect width="800" height="1000" fill="#161513"/>
+  <rect x="48" y="48" width="704" height="904" fill="#35322d" stroke="#9a948a" stroke-width="2"/>
+  <text x="400" y="490" fill="#f5f2ec" font-family="Georgia, serif" font-size="48" text-anchor="middle">03 THUMB</text>
+  <text x="400" y="550" fill="#5c574e" font-family="Georgia, serif" font-size="22" text-anchor="middle">PLACEHOLDER</text>
+</svg>

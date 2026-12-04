@@ -11,6 +11,27 @@ export type SocialLink = {
   href: string;
 };
 
+export type SampleSlideImage = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
+export type SampleSlide = {
+  id: string;
+  indexLabel: string;
+  verticalWord: string;
+  description: string;
+  endImage: SampleSlideImage;
+  startBottomImage: SampleSlideImage;
+};
+
+export type SamplesContent = {
+  title: string;
+  slides: SampleSlide[];
+};
+
 export type SiteContent = {
   chrome: {
     brandName: string;
@@ -25,6 +46,7 @@ export type SiteContent = {
     supporting: string;
     ctaLabel: string;
   };
+  samples: SamplesContent;
   about: {
     title: string;
     body: string;
