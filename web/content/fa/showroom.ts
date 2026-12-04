@@ -2,6 +2,11 @@ import type { ShowroomContent } from "@/content/types";
 
 export const showroom = {
   showMoreLabel: "بیشتر ببینید",
+  showMoreParts: {
+    mode: "wordGap",
+    before: "بیشتر",
+    after: "ببینید",
+  },
   items: [
     {
       id: "showroom-01",

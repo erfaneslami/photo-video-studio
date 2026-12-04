@@ -2,6 +2,7 @@ import { OfferParagraphs } from "@/components/motion/offer-paragraphs";
 import { SamplesSlides } from "@/components/motion/samples-slides";
 import { ShowroomTrack } from "@/components/motion/showroom-track";
 import { SplashHandoff } from "@/components/motion/splash-handoff";
+import { Contact } from "@/components/sections/contact";
 import { Hero } from "@/components/sections/hero";
 import { Offer } from "@/components/sections/offer";
 import { Samples } from "@/components/sections/samples";
@@ -48,8 +49,11 @@ export default async function LocaleHomePage({
         <Offer offer={content.offer} />
       </OfferParagraphs>
 
-      <ShowroomTrack direction={getDirection(locale)}>
-        <Showroom showroom={content.showroom} />
+      <ShowroomTrack direction={getDirection(locale)} locale={locale}>
+        <div data-showroom-portal-root className="relative">
+          <Showroom showroom={content.showroom} />
+          <Contact contact={content.contact} />
+        </div>
       </ShowroomTrack>
 
       <main className="flex flex-col gap-section px-gutter py-section">
@@ -75,22 +79,6 @@ export default async function LocaleHomePage({
                 <span className="text-foreground">{pkg.name}</span>
                 {" — "}
                 {pkg.priceLabel}
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section id="contact">
-          <h2 className="text-heading font-medium text-foreground">
-            {content.contact.title}
-          </h2>
-          <p className="mt-4 max-w-prose text-body text-muted">
-            {content.contact.intro}
-          </p>
-          <ul className="mt-6 flex flex-col gap-2">
-            {content.contact.social.map((item) => (
-              <li key={item.id} className="text-meta text-muted">
-                {item.label}
               </li>
             ))}
           </ul>

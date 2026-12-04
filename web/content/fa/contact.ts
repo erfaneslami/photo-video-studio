@@ -1,16 +1,17 @@
 export const contact = {
-  title: "تماس",
-  intro: "[PLACEHOLDER: از طریق اینستاگرام یا Threads در تماس باشید]",
+  title: "آغاز گفت‌وگو",
+  intro:
+    "از روزتان برایمان بگویید. یک پیام کوتاه در اینستاگرام یا Threads کافی است — با دقت پاسخ می‌دهیم و قدم‌های بعد را روشن می‌کنیم.",
   social: [
     {
       id: "instagram",
       label: "اینستاگرام",
-      href: "[PLACEHOLDER: https://instagram.com/...]",
+      href: "https://instagram.com/arashghanbarystudio",
     },
     {
       id: "threads",
       label: "Threads",
-      href: "[PLACEHOLDER: https://threads.net/...]",
+      href: "https://www.threads.net/@arashghanbarystudio",
     },
   ],
 };

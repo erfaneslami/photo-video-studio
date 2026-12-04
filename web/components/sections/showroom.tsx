@@ -1,13 +1,46 @@
 import { ShowroomVideo } from "@/components/motion/showroom-video";
-import type { SiteContent } from "@/content/types";
+import type { ShowMoreParts, SiteContent } from "@/content/types";
 
 type ShowroomProps = {
   showroom: SiteContent["showroom"];
 };
 
+function ShowMoreLabel({ parts }: { parts: ShowMoreParts }) {
+  if (parts.mode === "letterO") {
+    // Inline spans (not flex) so "Show" + space + "m" + "o" + "re" kern like one word.
+    return (
+      <span
+        data-show-more-label
+        aria-hidden="true"
+        className="whitespace-nowrap text-[clamp(2.5rem,6vw+1rem,4.5rem)] font-bold leading-[0.95] tracking-tight text-accent"
+      >
+        <span data-portal-flank>{parts.before}</span>
+        <span data-portal-aperture>{parts.portal}</span>
+        <span data-portal-flank>{parts.after}</span>
+      </span>
+    );
+  }
+
+  return (
+    <span
+      data-show-more-label
+      aria-hidden="true"
+      className="whitespace-nowrap text-[clamp(2.5rem,6vw+1rem,4.5rem)] font-bold leading-[0.95] tracking-tight text-accent"
+    >
+      <span data-portal-flank>{parts.before}</span>
+      <span
+        data-portal-gap
+        aria-hidden="true"
+        className="inline-block w-[0.35em]"
+      />
+      <span data-portal-flank>{parts.after}</span>
+    </span>
+  );
+}
+
 /**
- * Horizontal video showroom track + demo Show more.
- * Pin / scrub lives in components/motion/showroom-track.tsx.
+ * Horizontal video showroom track + Show more (portal into Contact).
+ * Pin / scrub / portal live in components/motion/showroom-track.tsx.
  */
 export function Showroom({ showroom }: ShowroomProps) {
   return (
@@ -46,12 +79,15 @@ export function Showroom({ showroom }: ShowroomProps) {
         >
           <button
             type="button"
-            className="group flex aspect-[4/3] w-full flex-col items-center justify-center border border-accent bg-transparent px-6 text-center transition-colors hover:bg-accent/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+            className="group relative flex aspect-[4/3] w-full flex-col items-center justify-center bg-transparent px-6 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
             aria-label={showroom.showMoreLabel}
           >
-            <span className="max-w-[8ch] text-[clamp(2.5rem,6vw+1rem,4.5rem)] font-bold leading-[0.95] tracking-tight text-accent transition-colors group-hover:text-foreground">
-              {showroom.showMoreLabel}
-            </span>
+            <span
+              data-show-more-chrome
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 border border-accent transition-colors group-hover:bg-accent/10"
+            />
+            <ShowMoreLabel parts={showroom.showMoreParts} />
           </button>
         </div>
       </div>

@@ -24,7 +24,7 @@ Check each box when that step is done.
 - [ ] **Core sections**
   Build Splash, Hero, About, Services & packages, and Contact as server sections.
   Brand-first, one job per section, no hard-coded marketing text.
-  Samples (`#samples`) split-grid + wipe slides are in; Offer (`#offer`) sticky split + paragraph reel is in; Showroom (`#showroom`) horizontal video track + demo Show more is in; About / Services / Contact section components still open.
+  Samples (`#samples`) split-grid + wipe slides are in; Offer (`#offer`) sticky split + paragraph reel is in; Showroom (`#showroom`) horizontal video track is in; Contact (`#contact`) is in with Show more → portal dive (EN through O / FA through word gap); About / Services section components still open.
 
 - [x] **Motion foundation**
   Set up GSAP, ScrollTrigger, and Lenis in small client wrappers only.

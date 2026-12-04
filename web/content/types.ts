@@ -54,8 +54,24 @@ export type ShowroomItem = {
   height: number;
 };
 
+export type ShowMorePartsLetterO = {
+  mode: "letterO";
+  before: string;
+  portal: string;
+  after: string;
+};
+
+export type ShowMorePartsWordGap = {
+  mode: "wordGap";
+  before: string;
+  after: string;
+};
+
+export type ShowMoreParts = ShowMorePartsLetterO | ShowMorePartsWordGap;
+
 export type ShowroomContent = {
   showMoreLabel: string;
+  showMoreParts: ShowMoreParts;
   items: ShowroomItem[];
 };
 

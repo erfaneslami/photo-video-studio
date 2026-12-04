@@ -2,6 +2,12 @@ import type { ShowroomContent } from "@/content/types";
 
 export const showroom = {
   showMoreLabel: "Show more",
+  showMoreParts: {
+    mode: "letterO",
+    before: "Show m",
+    portal: "o",
+    after: "re",
+  },
   items: [
     {
       id: "showroom-01",
