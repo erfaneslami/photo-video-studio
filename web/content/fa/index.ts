@@ -3,6 +3,7 @@ import { about } from "./about";
 import { chrome } from "./chrome";
 import { contact } from "./contact";
 import { hero } from "./hero";
+import { offer } from "./offer";
 import { samples } from "./samples";
 import { services } from "./services";
 import { splash } from "./splash";
@@ -12,6 +13,7 @@ export const content = {
   splash,
   hero,
   samples,
+  offer,
   about,
   services,
   contact,

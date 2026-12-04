@@ -1,6 +1,8 @@
+import { OfferParagraphs } from "@/components/motion/offer-paragraphs";
 import { SamplesSlides } from "@/components/motion/samples-slides";
 import { SplashHandoff } from "@/components/motion/splash-handoff";
 import { Hero } from "@/components/sections/hero";
+import { Offer } from "@/components/sections/offer";
 import { Samples } from "@/components/sections/samples";
 import { Splash } from "@/components/sections/splash";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
@@ -39,6 +41,10 @@ export default async function LocaleHomePage({
       <SamplesSlides direction={getDirection(locale)}>
         <Samples samples={content.samples} />
       </SamplesSlides>
+
+      <OfferParagraphs>
+        <Offer offer={content.offer} />
+      </OfferParagraphs>
 
       <main className="flex flex-col gap-section px-gutter py-section">
         <section>

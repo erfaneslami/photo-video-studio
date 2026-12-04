@@ -32,6 +32,17 @@ export type SamplesContent = {
   slides: SampleSlide[];
 };
 
+export type OfferParagraph = {
+  id: string;
+  title: string;
+  body: string;
+};
+
+export type OfferContent = {
+  title: string;
+  paragraphs: OfferParagraph[];
+};
+
 export type SiteContent = {
   chrome: {
     brandName: string;
@@ -47,6 +58,7 @@ export type SiteContent = {
     ctaLabel: string;
   };
   samples: SamplesContent;
+  offer: OfferContent;
   about: {
     title: string;
     body: string;
