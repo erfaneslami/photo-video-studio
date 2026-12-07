@@ -1,6 +1,6 @@
 # Architecture (v1)
 
-Arash Ghanbary Studio — single Next.js App Router site (`16.4.6`, Bun `1.4.4`). One scrolling experience per locale. No CMS, admin, booking, or AI.
+Nima Karimi Studio — single Next.js App Router site (`16.4.6`, Bun `1.4.4`). One scrolling experience per locale. No CMS, admin, booking, or AI.
 
 ---
 

@@ -1,5 +1,5 @@
 export const chrome = {
-  brandName: "Arash Ghanbary Studio",
+  brandName: "Nima Karimi Studio",
   switchToEn: "EN",
   switchToFa: "FA",
 };

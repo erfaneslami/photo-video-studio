@@ -1,4 +1,4 @@
 export const about = {
   title: "درباره",
-  body: "[PLACEHOLDER: بیوگرافی استودیو آرش قنبری]",
+  body: "[PLACEHOLDER: بیوگرافی استودیو نیما کریمی]",
 };

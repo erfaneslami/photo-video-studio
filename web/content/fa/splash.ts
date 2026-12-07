@@ -1,3 +1,3 @@
 export const splash = {
-  name: "آرش قنبری",
+  name: "نیما کریمی",
 };

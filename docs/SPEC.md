@@ -1,4 +1,4 @@
-# Arash Ghanbary Studio — Project Spec
+# Nima Karimi Studio — Project Spec
 
 Portfolio website for a photography and videography studio. Sample / public project (not confidential). No AI features.
 
@@ -6,7 +6,7 @@ Portfolio website for a photography and videography studio. Sample / public proj
 
 ## 1. Goal
 
-Present Arash Ghanbary Studio as elegant, powerful, and professional so new clients who want to hire a video–photography team feel confident reaching out via social (especially Instagram DM).
+Present Nima Karimi Studio as elegant, powerful, and professional so new clients who want to hire a video–photography team feel confident reaching out via social (especially Instagram DM).
 
 Primary CTA: outbound links to social profiles / Instagram DM (and Threads). No in-app booking checkout.
 
@@ -24,7 +24,7 @@ Primary CTA: outbound links to social profiles / Instagram DM (and Threads). No 
 
 | Item | Decision |
 |------|----------|
-| Brand name | Arash Ghanbary Studio |
+| Brand name | Nima Karimi Studio |
 | Primary feel | Luxury-minimal |
 | Secondary feel | Cinematic |
 | Palette | Dark-first; mostly black and white |
@@ -40,13 +40,13 @@ Single front-end experience (not a multi-route marketing site required). Section
 ### Splash
 
 - Dark background
-- “Arash Ghanbary” centered
+- “Nima Karimi” centered
 - Motion is the hero moment of entry
 - Then animated transition into the hero
 
 ### Sections (order)
 
-1. **Hero** — B&W portrait of Arash as visual plane; supporting text on the left
+1. **Hero** — B&W portrait of Nima as visual plane; supporting text on the left
 2. **About**
 3. **Services & packages** — wedding-oriented menus / packages (different wedding services, not a general services catalog)
 4. **Contact & social** — Instagram, Threads; other handles as available
@@ -63,7 +63,7 @@ Single front-end experience (not a multi-route marketing site required). Section
 
 - One composition per viewport; brand-forward; avoid dashboard clutter and card-heavy marketing layouts
 - Dark B&W atmosphere throughout (not flat single-tone only — depth via light, grain, or imagery as needed)
-- Hero: Arash B&W portrait + left-side text (not a floating card collage)
+- Hero: Nima B&W portrait + left-side text (not a floating card collage)
 - Reference feel (motion/composition, not copy): [Pinterest pin](https://www.pinterest.com/pin/727683252342283224/)
 
 Open questions:
@@ -131,7 +131,7 @@ Open questions:
 | Asset | Status |
 |-------|--------|
 | Real photos / videos | Placeholders for now |
-| Arash portrait (B&W) | Required for hero; Open question if real file will replace placeholder soon |
+| Nima portrait (B&W) | Required for hero; Open question if real file will replace placeholder soon |
 | Wedding services / package names & prices | Open question — placeholder copy vs real menu |
 | Social URLs (Instagram, Threads) | Open question — exact profile links |
 | Contact details (phone, email, WhatsApp, location) | Open question — Threads + Instagram confirmed; others TBD |

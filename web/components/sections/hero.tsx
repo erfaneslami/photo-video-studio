@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { SiteContent } from "@/content/types";
 
 const PORTRAIT_SRC = "/media/hero-portrait.png";
-const PORTRAIT_ALT = "[PLACEHOLDER: Portrait of Arash Ghanbary]";
+const PORTRAIT_ALT = "[PLACEHOLDER: Portrait of Nima Karimi]";
 
 type HeroProps = {
   hero: SiteContent["hero"];

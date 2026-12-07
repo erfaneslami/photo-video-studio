@@ -15,7 +15,7 @@ import "../globals.css";
 
 
 export const metadata: Metadata = {
-  title: "Arash Ghanbary Studio",
+  title: "Nima Karimi Studio",
   description: "Wedding photo and video studio",
 };
 

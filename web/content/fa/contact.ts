@@ -6,12 +6,12 @@ export const contact = {
     {
       id: "instagram",
       label: "اینستاگرام",
-      href: "https://instagram.com/arashghanbarystudio",
+      href: "https://instagram.com/nimakarimistudio",
     },
     {
       id: "threads",
       label: "Threads",
-      href: "https://www.threads.net/@arashghanbarystudio",
+      href: "https://www.threads.net/@nimakarimistudio",
     },
   ],
 };

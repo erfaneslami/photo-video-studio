@@ -3,7 +3,7 @@ import type { SiteContent } from "@/content/types";
 import type { Locale } from "@/lib/i18n";
 
 const PORTRAIT_SRC = "/media/hero-portrait.png";
-const PORTRAIT_ALT = "[PLACEHOLDER: Portrait of Arash Ghanbary]";
+const PORTRAIT_ALT = "[PLACEHOLDER: Portrait of Nima Karimi]";
 
 type HeroSampleAProps = {
   hero: SiteContent["hero"];

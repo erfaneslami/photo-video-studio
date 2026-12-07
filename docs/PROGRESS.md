@@ -1,6 +1,6 @@
 # Progress
 
-Overall build steps for Arash Ghanbary Studio v1.
+Overall build steps for Nima Karimi Studio v1.
 Check each box when that step is done.
 
 ---

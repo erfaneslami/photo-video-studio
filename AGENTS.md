@@ -1,4 +1,4 @@
-# Project instructions: Arash Ghanbary Studio website
+# Project instructions: Nima Karimi Studio website
 
 A luxury-minimal, cinematic portfolio site for a wedding photo and video studio.
 Public sample project. No AI features, no backend, no database in v1.

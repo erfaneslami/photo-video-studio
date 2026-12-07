@@ -1,6 +1,6 @@
 # Decisions
 
-Project: Arash Ghanbary Studio portfolio site
+Project: Nima Karimi Studio portfolio site
 Last updated: 2026-11-30
 
 **Status values:** `proposed` (needs your check) · `accepted` (you decided) · `rejected` · `revisit`
